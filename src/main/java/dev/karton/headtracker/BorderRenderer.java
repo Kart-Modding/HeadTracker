@@ -7,7 +7,11 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.PlayerFaceExtractor;
 import net.minecraft.client.multiplayer.PlayerInfo;
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?} else {
 import net.minecraft.client.renderer.RenderPipelines;
+//?}
 import net.minecraft.client.resources.WaypointStyle;
 import net.minecraft.client.resources.WaypointStyleManager;
 import net.minecraft.resources.Identifier;
@@ -32,6 +36,12 @@ import java.util.UUID;
  * falls back to its vanilla waypoint style sprite.
  */
 public final class BorderRenderer {
+    // 26.4 swapped blitSprite's RenderPipeline parameter for GuiPipeline
+    //? if >=26.4 {
+    /*private static final GuiPipeline TEXTURED = GuiPipeline.TEXTURED;
+    *///?} else {
+    private static final com.mojang.renderpearl.api.pipeline.RenderPipeline TEXTURED = RenderPipelines.GUI_TEXTURED;
+    //?}
 
     private static final String[] CARDINAL_LETTERS = {"N", "E", "S", "W"};
     private static final float[] CARDINAL_YAWS = {180.0F, -90.0F, 0.0F, 90.0F};
@@ -126,7 +136,7 @@ public final class BorderRenderer {
             face(graphics, skinTexture(info), iconX, iconY, size, info.showHat());
         } else {
             WaypointStyle style = waypointStyles(mc).get(waypoint.icon().style);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, style.sprite(distance), iconX, iconY, size, size, color);
+            graphics.blitSprite(TEXTURED, style.sprite(distance), iconX, iconY, size, size, color);
         }
 
         // The single arrow slot carries the pitch direction when there is one. Otherwise it
@@ -143,7 +153,7 @@ public final class BorderRenderer {
         if (showArrow) {
             Identifier arrow = arrowBelow ? ARROW_DOWN : ARROW_UP;
             int arrowY = arrowBelow ? iconY + size + 2 : iconY - ARROW_HEIGHT - 2;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, arrow, x - ARROW_WIDTH / 2, arrowY, ARROW_WIDTH, ARROW_HEIGHT, 0xFFFFFFFF);
+            graphics.blitSprite(TEXTURED, arrow, x - ARROW_WIDTH / 2, arrowY, ARROW_WIDTH, ARROW_HEIGHT, 0xFFFFFFFF);
 
             if (arrowBelow) {
                 arrowSpaceBelow = ARROW_HEIGHT + 2;
@@ -358,7 +368,7 @@ public final class BorderRenderer {
         if (above || below || behind) {
             Identifier arrow = arrowBelow ? ARROW_DOWN : ARROW_UP;
             int arrowY = arrowBelow ? iconY + size + 2 : iconY - ARROW_HEIGHT - 2;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, arrow, x - ARROW_WIDTH / 2, arrowY, ARROW_WIDTH, ARROW_HEIGHT, 0xFFFFFFFF);
+            graphics.blitSprite(TEXTURED, arrow, x - ARROW_WIDTH / 2, arrowY, ARROW_WIDTH, ARROW_HEIGHT, 0xFFFFFFFF);
 
             if (arrowBelow) {
                 arrowSpaceBelow = ARROW_HEIGHT + 2;

@@ -41,8 +41,8 @@ stonecutter parameters {
             replace("PlayerFaceRenderer", "PlayerFaceExtractor")
         }
 
-        string(current.parsed >= "26.3") {
-            // 26.3 moved RenderPipeline out of blaze3d into the renderpearl package
+        string(current.parsed >= "26.3" && current.parsed < "26.4") {
+            // 26.3 moved RenderPipeline out of blaze3d into the renderpearl package (26.4 moved it back)
             replace("com.mojang.blaze3d.pipeline.RenderPipeline", "com.mojang.renderpearl.api.pipeline.RenderPipeline")
             replace("Lcom/mojang/blaze3d/pipeline/RenderPipeline;", "Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;")
         }

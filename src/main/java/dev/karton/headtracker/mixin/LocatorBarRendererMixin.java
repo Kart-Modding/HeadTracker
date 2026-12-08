@@ -3,7 +3,11 @@ package dev.karton.headtracker.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?} else {
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+//?}
 import dev.karton.headtracker.HeadTrackerConfig;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -32,12 +36,20 @@ public class LocatorBarRendererMixin {
         method = "*",
         at = @At(
             value = "INVOKE",
+            //? if >=26.4 {
+            /*target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIIII)V"
+            *///?} else {
             target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIII)V"
+            //?}
         )
     )
     private void headtracker$renderPlayerHead(
         GuiGraphicsExtractor graphics,
+        //? if >=26.4 {
+        /*GuiPipeline renderPipeline,
+        *///?} else {
         RenderPipeline renderPipeline,
+        //?}
         Identifier sprite,
         int x, int y, int width, int height, int color,
         Operation<Void> original,
