@@ -97,7 +97,13 @@ public class LocatorBarRendererMixin {
 
     //? if >=26.1 {
     @Inject(method = "extractRenderState", at = @At("TAIL"))
+    //? if >=26.4 {
+    /*// 26.4 dropped the DeltaTracker parameter from extractRenderState
+    private void headtracker$renderCardinalDirections(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        DeltaTracker deltaTracker = Minecraft.getInstance().getDeltaTracker();
+    *///?} else {
     private void headtracker$renderCardinalDirections(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    //?}
         if (!HeadTrackerConfig.showCardinalDirections) {
             return;
         }
